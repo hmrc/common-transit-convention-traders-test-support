@@ -3,7 +3,7 @@ import scoverage.ScoverageKeys
 object ScoverageSettings {
   def apply() = Seq(
     ScoverageKeys.coverageExcludedPackages := "<empty>;Reverse.*;.*(config|views.*);.*(BuildInfo|Routes).*",
-    ScoverageKeys.coverageExcludedFiles := Seq(
+    ScoverageKeys.coverageExcludedFiles    := Seq(
       "<empty>",
       "Reverse.*",
       ".*repositories.*",
@@ -15,7 +15,7 @@ object ScoverageSettings {
       ".*Test.*"
     ).mkString(";"),
     ScoverageKeys.coverageMinimumStmtTotal := 90,
-    ScoverageKeys.coverageFailOnMinimum := true,
-    ScoverageKeys.coverageHighlighting := true
+    ScoverageKeys.coverageFailOnMinimum    := true,
+    ScoverageKeys.coverageHighlighting     := true
   )
 }
