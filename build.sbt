@@ -12,17 +12,17 @@ ThisBuild / scalaVersion := "3.6.4"
 lazy val microservice = Project(appName, file("."))
   .enablePlugins(PlayScala, SbtDistributablesPlugin)
   .disablePlugins(JUnitXmlReportPlugin)
-  .settings(inConfig(Test)(testSettings)*)
+  .settings(inConfig(Test)(testSettings) *)
   .settings(Compile / unmanagedResourceDirectories += baseDirectory.value / "resources")
   .settings(
     libraryDependencies ++= AppDependencies.compile ++ AppDependencies.test,
     ThisBuild / scalafmtOnCompile := true,
-    ThisBuild / useSuperShell := false
+    ThisBuild / useSuperShell     := false
   )
   .settings(ScoverageSettings())
   .settings(inThisBuild(buildSettings))
   .settings(PlayKeys.playDefaultPort := 9497)
-  .settings(scoverageSettings*)
+  .settings(scoverageSettings *)
   .settings(
     RoutesKeys.routesImport ++= Seq(
       "models._",
@@ -54,10 +54,10 @@ lazy val scoverageSettings =
   Seq(
     ScoverageKeys.coverageExcludedPackages := """uk\.gov\.hmrc\.BuildInfo*;.*\.Routes;.*\.RoutesPrefix;.*\.Reverse[^.]*;testonly;config.*""",
     ScoverageKeys.coverageMinimumStmtTotal := 90.00,
-    ScoverageKeys.coverageExcludedFiles := "<empty>;.*javascript.*;.*Routes.*;",
-    ScoverageKeys.coverageFailOnMinimum := true,
-    ScoverageKeys.coverageHighlighting := true,
-    Test / parallelExecution := false
+    ScoverageKeys.coverageExcludedFiles    := "<empty>;.*javascript.*;.*Routes.*;",
+    ScoverageKeys.coverageFailOnMinimum    := true,
+    ScoverageKeys.coverageHighlighting     := true,
+    Test / parallelExecution               := false
   )
 
 // Settings for the whole build
